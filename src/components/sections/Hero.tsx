@@ -26,6 +26,92 @@ export function Hero({
   ctas,
   trustItems,
 }: HeroProps) {
+  if (image && videoSrc && !compact) {
+    return (
+      <section className="relative min-h-[calc(100svh-88px)] overflow-hidden bg-[var(--color-primary-dark)]">
+        <Image
+          src={image.src}
+          alt=""
+          fill
+          priority
+          className="object-cover object-center"
+          sizes="100vw"
+          aria-hidden
+        />
+        <video
+          className="absolute inset-0 h-full w-full object-cover object-center"
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="metadata"
+          poster={image.src}
+          aria-label="Reinigungsfirma in Zürich - Video"
+        >
+          <source src={videoSrc} />
+          Ihr Browser unterstützt das Video nicht.
+        </video>
+        <div
+          aria-hidden
+          className="absolute inset-0 bg-[linear-gradient(90deg,rgba(14,38,29,0.82)_0%,rgba(14,38,29,0.62)_42%,rgba(14,38,29,0.26)_100%)]"
+        />
+        <div
+          aria-hidden
+          className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[var(--color-bg)] to-transparent"
+        />
+
+        <div className="site-container relative flex min-h-[calc(100svh-88px)] items-center py-14 sm:py-16 lg:py-20">
+          <div className="max-w-3xl">
+            {eyebrow && <p className="eyebrow mb-7 text-white before:bg-white/80">{eyebrow}</p>}
+
+            <h1 className="max-w-4xl text-[clamp(2.65rem,6vw,5.9rem)] font-bold leading-[0.98] tracking-tight text-white">
+              {title}
+            </h1>
+
+            {subtitle && (
+              <p className="mt-7 max-w-2xl text-[1.08rem] leading-[1.75] text-white/88 sm:text-[1.22rem]">
+                {subtitle}
+              </p>
+            )}
+
+            {ctas && ctas.length > 0 && (
+              <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-4">
+                {ctas.map((cta) => (
+                  <Button
+                    key={cta.href + cta.label}
+                    href={cta.href}
+                    variant={cta.variant ?? "primary"}
+                    className="w-full sm:w-auto"
+                  >
+                    {cta.label}
+                  </Button>
+                ))}
+              </div>
+            )}
+
+            {trustItems && trustItems.length > 0 && (
+              <ul className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3 text-[0.85rem] font-medium text-white/80">
+                {trustItems.map((item, index) => (
+                  <li key={item} className="flex items-center gap-3">
+                    <span aria-hidden className="inline-block h-1.5 w-1.5 rounded-full bg-white" />
+                    <span>{item}</span>
+                    {index < trustItems.length - 1 && (
+                      <span aria-hidden className="ml-3 hidden text-white/50 sm:inline">
+                        ·
+                      </span>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            )}
+
+            {children && <div className="mt-10">{children}</div>}
+          </div>
+        </div>
+      </section>
+    );
+  }
+
   if (image && !compact) {
     return (
       <section className="relative overflow-hidden bg-[var(--color-bg)]">

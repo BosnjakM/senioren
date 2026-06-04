@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { SITE, NAV_SERVICES, SERVICES_BASE } from "@/content/site";
 
@@ -7,12 +8,19 @@ export function Footer() {
       <div className="site-container py-16 lg:py-20">
         <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-4">
           <div>
-            <p className="font-serif text-[1.35rem] font-semibold leading-tight text-[var(--color-primary-dark)]">
-              {SITE.shortName}
-            </p>
-            <p className="mt-2 text-[0.72rem] font-medium uppercase tracking-[0.2em] text-[var(--color-text-soft)]">
-              GmbH · Zürich
-            </p>
+            <Link
+              href="/"
+              className="inline-flex items-center transition-opacity hover:opacity-85"
+              aria-label="Senioren-Unterhaltsreinigung GmbH - Startseite"
+            >
+              <Image
+                src="/images/senioren_unterhaltsreinigung_logo.png"
+                alt="Senioren-Unterhaltsreinigung GmbH Zuerich"
+                width={157}
+                height={84}
+                className="h-20 w-auto"
+              />
+            </Link>
             <address className="mt-5 not-italic text-[0.95rem] leading-relaxed text-[var(--color-text-muted)]">
               {SITE.address.street}
               <br />
@@ -100,10 +108,7 @@ export function Footer() {
             </p>
             <ul className="space-y-2.5 text-[0.95rem] text-[var(--color-text-muted)]">
               <li>
-                <a
-                  href={SITE.phoneHref}
-                  className="hover:text-[var(--color-primary)]"
-                >
+                <a href={SITE.phoneHref} className="hover:text-[var(--color-primary)]">
                   Telefon: {SITE.phone}
                 </a>
               </li>
@@ -125,7 +130,7 @@ export function Footer() {
             © {new Date().getFullYear()} {SITE.name}. Alle Rechte vorbehalten.
           </span>
           <span className="mt-2 block text-[var(--color-text-soft)] sm:mt-0">
-            Reinigungsdienst &amp; Seniorenservice · Region Zürich
+            Reinigungsdienst &amp; Seniorenservice · Region Zuerich
           </span>
         </div>
       </div>

@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     "Reinigungsdienst in Zürich und Umgebung: Seniorenservice, Unterhaltsreinigung, Haushaltshilfe, Umzug und Räumung. Zuverlässig, diskret und persönlich – seit 2011 für Sie da.",
 };
 
-const HERO_VIDEO_SRC = "/api/hero-video";
+const HERO_VIDEO_SRC = "/videos/AdobeStock_549872382_Video_HD_Preview.mov";
 const HERO_FALLBACK_IMAGE: SiteImage = {
   src: "/images/welcome-cleaning.jpg",
   alt: "Professionelle Reinigung in einem hellen Zürcher Haushalt",

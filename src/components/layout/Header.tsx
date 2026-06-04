@@ -1,9 +1,10 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
 import { usePathname } from "next/navigation";
-import { Menu, X, Phone } from "lucide-react";
+import { useState } from "react";
+import { Menu, Phone, X } from "lucide-react";
 import { SITE } from "@/content/site";
 import { Button } from "@/components/ui/Button";
 
@@ -28,29 +29,29 @@ export function Header() {
   return (
     <header className="sticky top-0 z-50 border-b border-[var(--color-border)] bg-[rgba(248,246,241,0.92)] backdrop-blur-md">
       <div className="site-container flex h-20 items-center justify-between gap-6">
-        {/* Logo */}
         <Link
           href="/"
-          className="group flex flex-col leading-tight"
+          className="group flex items-center"
           onClick={() => setMobileOpen(false)}
-          aria-label="Senioren-Unterhaltsreinigung GmbH – Startseite"
+          aria-label="Senioren-Unterhaltsreinigung GmbH - Startseite"
         >
-          <span className="font-serif text-[1.2rem] font-semibold tracking-tight text-[var(--color-primary-dark)] group-hover:text-[var(--color-primary)] sm:text-[1.3rem]">
-            Senioren-Unterhaltsreinigung
-          </span>
-          <span className="mt-0.5 text-[0.65rem] font-medium uppercase tracking-[0.22em] text-[var(--color-text-soft)]">
-            GmbH · Zürich
-          </span>
+          <Image
+            src="/images/senioren_unterhaltsreinigung_logo.png"
+            alt="Senioren-Unterhaltsreinigung GmbH Zuerich"
+            width={157}
+            height={84}
+            priority
+            className="h-16 w-auto transition-opacity group-hover:opacity-85 sm:h-[68px]"
+          />
         </Link>
 
-        {/* Desktop nav */}
         <nav className="hidden items-center gap-1 lg:flex" aria-label="Hauptnavigation">
           {MAIN_NAV.map((item) =>
             item.disabled ? (
               <span
                 key={item.label}
                 aria-disabled="true"
-                title="Bald verfügbar"
+                title="Bald verfuegbar"
                 className="cursor-not-allowed select-none rounded-full px-4 py-2 text-[0.92rem] font-medium text-[var(--color-text-soft)] opacity-60"
               >
                 {item.label}
@@ -71,7 +72,6 @@ export function Header() {
           )}
         </nav>
 
-        {/* Phone + CTA */}
         <div className="hidden items-center gap-4 lg:flex">
           <a
             href={SITE.phoneHref}
@@ -89,19 +89,17 @@ export function Header() {
           </Button>
         </div>
 
-        {/* Mobile menu button */}
         <button
           type="button"
           className="rounded-md p-2 text-[var(--color-primary-dark)] transition-colors hover:bg-[var(--color-primary-light)] lg:hidden"
           onClick={() => setMobileOpen(!mobileOpen)}
-          aria-label={mobileOpen ? "Menü schliessen" : "Menü öffnen"}
+          aria-label={mobileOpen ? "Menue schliessen" : "Menue oeffnen"}
           aria-expanded={mobileOpen}
         >
           {mobileOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
         </button>
       </div>
 
-      {/* Mobile nav */}
       {mobileOpen && (
         <nav
           className="border-t border-[var(--color-border)] bg-[var(--color-surface)] lg:hidden"
