@@ -55,11 +55,6 @@ export function Hero({
           aria-hidden
           className="absolute inset-0 bg-[linear-gradient(90deg,rgba(14,38,29,0.82)_0%,rgba(14,38,29,0.62)_42%,rgba(14,38,29,0.26)_100%)]"
         />
-        <div
-          aria-hidden
-          className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[var(--color-bg)] to-transparent"
-        />
-
         <div className="site-container relative flex min-h-[calc(100svh-88px)] items-center py-14 sm:py-16 lg:py-20">
           <div className="max-w-3xl">
             {eyebrow && <p className="eyebrow mb-7 text-white before:bg-white/80">{eyebrow}</p>}
