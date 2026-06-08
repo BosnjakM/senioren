@@ -16,7 +16,7 @@ export function ServiceCard({ title, description, href, slug }: ServiceCardProps
   return (
     <Link
       href={href}
-      className="group flex flex-col overflow-hidden rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-surface)] transition-all duration-300 hover:border-[var(--color-primary)]/60 hover:shadow-[var(--shadow-soft)]"
+      className="group flex flex-col overflow-hidden rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-surface)] transition-all duration-300 hover:-translate-y-1 hover:border-[var(--color-primary)]/60 hover:shadow-[var(--shadow-soft)]"
     >
       <div className="relative aspect-[16/10] overflow-hidden bg-[var(--color-muted)]">
         <Image
@@ -25,6 +25,10 @@ export function ServiceCard({ title, description, href, slug }: ServiceCardProps
           fill
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
           className="object-cover transition duration-700 group-hover:scale-[1.03]"
+        />
+        <span
+          aria-hidden
+          className="absolute inset-x-0 bottom-0 h-1 origin-left scale-x-0 bg-[var(--color-primary)] transition-transform duration-500 group-hover:scale-x-100"
         />
       </div>
       <div className="flex flex-1 flex-col gap-4 p-7 sm:p-8">

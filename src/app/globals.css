@@ -13,10 +13,10 @@
   --color-muted: #f1ede4;
 
   /* Grün-Palette */
-  --color-primary: #2f7d57;
-  --color-primary-hover: #266545;
-  --color-primary-dark: #173d2f;
-  --color-primary-light: #e7f2ec;
+  --color-primary: rgb(57, 180, 61);
+  --color-primary-hover: rgb(47, 150, 51);
+  --color-primary-dark: rgb(57, 180, 61);
+  --color-primary-light: rgb(229, 248, 230);
 
   /* Text */
   --color-text: #1e2d25;
@@ -29,9 +29,9 @@
   --color-stone: #d8d2c4;
 
   /* Schatten – sehr dezent */
-  --shadow-card: 0 1px 2px rgba(23, 61, 47, 0.04), 0 8px 24px rgba(23, 61, 47, 0.06);
-  --shadow-soft: 0 2px 4px rgba(23, 61, 47, 0.05), 0 18px 48px rgba(23, 61, 47, 0.08);
-  --shadow-hero: 0 24px 60px rgba(23, 61, 47, 0.12), 0 4px 12px rgba(23, 61, 47, 0.05);
+  --shadow-card: 0 1px 2px rgba(57, 180, 61, 0.04), 0 8px 24px rgba(57, 180, 61, 0.06);
+  --shadow-soft: 0 2px 4px rgba(57, 180, 61, 0.05), 0 18px 48px rgba(57, 180, 61, 0.08);
+  --shadow-hero: 0 24px 60px rgba(57, 180, 61, 0.12), 0 4px 12px rgba(57, 180, 61, 0.05);
 
   /* Radien */
   --radius-sm: 0.5rem;
@@ -148,6 +148,50 @@ main {
   display: inline-block;
 }
 
+.hero-copy {
+  animation: hero-reveal 780ms ease-out both;
+}
+
+.hero-title {
+  position: relative;
+}
+
+.hero-title::after {
+  content: "";
+  display: block;
+  width: min(280px, 42vw);
+  height: 4px;
+  margin-top: 1.35rem;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--color-primary), rgba(57, 180, 61, 0));
+  box-shadow: 0 0 28px rgba(57, 180, 61, 0.5);
+}
+
+.hero-actions,
+.hero-proof {
+  animation: hero-reveal 780ms ease-out 120ms both;
+}
+
+@keyframes hero-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-copy,
+  .hero-actions,
+  .hero-proof {
+    animation: none;
+  }
+}
+
 /* Sehr dezente Boden-Textur als Hintergrund-Akzent. Bewusst fast unsichtbar. */
 .subtle-floor {
   position: relative;
@@ -159,8 +203,8 @@ main {
   inset: 0;
   pointer-events: none;
   background-image:
-    linear-gradient(rgba(23, 61, 47, 0.025) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(23, 61, 47, 0.025) 1px, transparent 1px);
+    linear-gradient(rgba(57, 180, 61, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(57, 180, 61, 0.025) 1px, transparent 1px);
   background-size: 72px 72px, 72px 72px;
   mask-image: radial-gradient(ellipse 80% 70% at 50% 50%, rgba(0, 0, 0, 0.65) 0%, transparent 100%);
   -webkit-mask-image: radial-gradient(

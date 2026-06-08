@@ -95,6 +95,7 @@ export default function HomePage() {
           { label: "Kostenlose Offerte", href: "/kontakt/" },
           { label: SITE.phone, href: SITE.phoneHref, variant: "secondary" },
         ]}
+        trustItems={["Seit 2011", "Region Zuerich", "Persoenlich", "Diskret"]}
       />
 
       <TrustStrip />
@@ -138,9 +139,9 @@ export default function HomePage() {
                 return (
                   <div
                     key={advantage.title}
-                    className="flex flex-col gap-4 rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-surface)] p-7"
+                    className="group flex flex-col gap-4 rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-surface)] p-7 transition duration-300 hover:-translate-y-1 hover:border-[var(--color-primary)]/45 hover:shadow-[var(--shadow-soft)]"
                   >
-                    <span className="flex h-12 w-12 items-center justify-center rounded-full bg-[var(--color-primary-light)] text-[var(--color-primary)]">
+                    <span className="flex h-12 w-12 items-center justify-center rounded-full bg-[var(--color-primary-light)] text-[var(--color-primary)] transition duration-300 group-hover:scale-105 group-hover:shadow-[0_0_26px_rgba(57,180,61,0.24)]">
                       <Icon className="h-5 w-5" strokeWidth={1.8} />
                     </span>
                     <h3 className="font-serif text-[1.15rem] font-semibold text-[var(--color-primary-dark)]">

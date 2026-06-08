@@ -51,26 +51,26 @@ export function Hero({
           <source src={videoSrc} />
           Ihr Browser unterstützt das Video nicht.
         </video>
-        <div
-          aria-hidden
-          className="absolute inset-0 bg-[linear-gradient(90deg,rgba(14,38,29,0.82)_0%,rgba(14,38,29,0.62)_42%,rgba(14,38,29,0.26)_100%)]"
-        />
         <div className="site-container relative flex min-h-[calc(100svh-88px)] items-center py-14 sm:py-16 lg:py-20">
-          <div className="max-w-3xl">
-            {eyebrow && <p className="eyebrow mb-7 text-white before:bg-white/80">{eyebrow}</p>}
+          <div className="hero-copy max-w-3xl">
+            {eyebrow && (
+              <p className="eyebrow mb-7 text-[var(--color-primary)] before:bg-[var(--color-primary)]">
+                {eyebrow}
+              </p>
+            )}
 
-            <h1 className="max-w-4xl text-[clamp(2.65rem,6vw,5.9rem)] font-bold leading-[0.98] tracking-tight text-white">
+            <h1 className="hero-title max-w-4xl text-[clamp(2.65rem,6vw,5.9rem)] font-bold leading-[0.98] tracking-tight text-white [text-shadow:0_3px_18px_rgba(0,0,0,0.55),0_1px_2px_rgba(0,0,0,0.45)]">
               {title}
             </h1>
 
             {subtitle && (
-              <p className="mt-7 max-w-2xl text-[1.08rem] leading-[1.75] text-white/88 sm:text-[1.22rem]">
+              <p className="mt-7 max-w-2xl text-[1.08rem] font-medium leading-[1.75] text-white sm:text-[1.22rem] [text-shadow:0_2px_12px_rgba(0,0,0,0.6),0_1px_2px_rgba(0,0,0,0.45)]">
                 {subtitle}
               </p>
             )}
 
             {ctas && ctas.length > 0 && (
-              <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-4">
+              <div className="hero-actions mt-10 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-4">
                 {ctas.map((cta) => (
                   <Button
                     key={cta.href + cta.label}
@@ -85,10 +85,10 @@ export function Hero({
             )}
 
             {trustItems && trustItems.length > 0 && (
-              <ul className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3 text-[0.85rem] font-medium text-white/80">
+              <ul className="hero-proof mt-11 flex flex-wrap items-center gap-x-5 gap-y-3 text-[0.78rem] font-semibold uppercase tracking-[0.14em] text-white">
                 {trustItems.map((item, index) => (
                   <li key={item} className="flex items-center gap-3">
-                    <span aria-hidden className="inline-block h-1.5 w-1.5 rounded-full bg-white" />
+                    <span aria-hidden className="inline-block h-1.5 w-1.5 rounded-full bg-[var(--color-primary)] shadow-[0_0_18px_rgba(57,180,61,0.75)]" />
                     <span>{item}</span>
                     {index < trustItems.length - 1 && (
                       <span aria-hidden className="ml-3 hidden text-white/50 sm:inline">
@@ -203,7 +203,7 @@ export function Hero({
                   {/* Sehr dezenter Tonwert für ruhigere Wirkung */}
                   <div
                     aria-hidden
-                    className="absolute inset-0 bg-gradient-to-t from-[rgba(23,61,47,0.18)] via-transparent to-transparent"
+                    className="absolute inset-0 bg-gradient-to-t from-[rgba(57,180,61,0.18)] via-transparent to-transparent"
                   />
                 </div>
               </div>
