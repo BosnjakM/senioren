@@ -59,7 +59,7 @@ export function Hero({
               </p>
             )}
 
-            <h1 className="hero-title max-w-4xl text-[clamp(2.65rem,6vw,5.9rem)] font-bold leading-[0.98] tracking-tight text-white [text-shadow:0_3px_18px_rgba(0,0,0,0.55),0_1px_2px_rgba(0,0,0,0.45)]">
+            <h1 className="hero-title max-w-4xl text-[clamp(2.65rem,6vw,5.9rem)] font-bold leading-[0.98] tracking-tight text-black">
               {title}
             </h1>
 
