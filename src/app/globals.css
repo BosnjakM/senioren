@@ -1,0 +1,259 @@
+@import "tailwindcss";
+
+/* =========================================================================
+   Senioren-Unterhaltsreinigung GmbH – Designsystem
+   Ruhig, hell, seriös. Inspiriert von gepflegten Innenräumen und Stein.
+   ========================================================================= */
+
+:root {
+  /* Hintergrund / Flächen */
+  --color-bg: #f8f6f1;
+  --color-surface: #ffffff;
+  --color-surface-soft: #fbfaf6;
+  --color-muted: #f1ede4;
+
+  /* Grün-Palette */
+  --color-primary: rgb(57, 180, 61);
+  --color-primary-hover: rgb(47, 150, 51);
+  --color-primary-dark: rgb(57, 180, 61);
+  --color-primary-light: rgb(229, 248, 230);
+
+  /* Text */
+  --color-text: #1e2d25;
+  --color-text-muted: #52635a;
+  --color-text-soft: #7d8a83;
+
+  /* Linien / Akzent */
+  --color-border: #e6e0d3;
+  --color-border-soft: #efeadf;
+  --color-stone: #d8d2c4;
+
+  /* Schatten – sehr dezent */
+  --shadow-card: 0 1px 2px rgba(57, 180, 61, 0.04), 0 8px 24px rgba(57, 180, 61, 0.06);
+  --shadow-soft: 0 2px 4px rgba(57, 180, 61, 0.05), 0 18px 48px rgba(57, 180, 61, 0.08);
+  --shadow-hero: 0 24px 60px rgba(57, 180, 61, 0.12), 0 4px 12px rgba(57, 180, 61, 0.05);
+
+  /* Radien */
+  --radius-sm: 0.5rem;
+  --radius: 0.875rem;
+  --radius-lg: 1.25rem;
+  --radius-xl: 1.75rem;
+}
+
+@theme inline {
+  --color-background: var(--color-bg);
+  --color-foreground: var(--color-text);
+  --font-sans: var(--font-body);
+  --font-serif: var(--font-display);
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+@media (min-width: 1024px) {
+  html {
+    font-size: 17px;
+  }
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body), system-ui, -apple-system, sans-serif;
+  font-feature-settings: "ss01", "cv11";
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Typografie – innerhalb @layer base, damit Tailwind-Utilities (z. B. text-white)
+   überschreiben können. */
+@layer base {
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display), "Inter", system-ui, sans-serif;
+    color: var(--color-primary-dark);
+    letter-spacing: -0.022em;
+  }
+
+  h1 {
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+  }
+
+  h2 {
+    font-weight: 700;
+    line-height: 1.12;
+    letter-spacing: -0.022em;
+  }
+
+  h3,
+  h4 {
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.012em;
+  }
+
+  p {
+    color: var(--color-text);
+  }
+}
+
+.prose p {
+  color: var(--color-text-muted);
+  line-height: 1.75;
+}
+
+a {
+  transition: color 180ms ease;
+}
+
+::selection {
+  background: var(--color-primary-light);
+  color: var(--color-primary-dark);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+main {
+  isolation: isolate;
+}
+
+/* Eyebrow / kleine Überzeile */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+}
+
+.eyebrow::before {
+  content: "";
+  width: 28px;
+  height: 1px;
+  background-color: var(--color-primary);
+  display: inline-block;
+}
+
+.hero-copy {
+  animation: hero-reveal 780ms ease-out both;
+}
+
+.hero-title {
+  position: relative;
+}
+
+.hero-title::after {
+  content: "";
+  display: block;
+  width: min(280px, 42vw);
+  height: 4px;
+  margin-top: 1.35rem;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--color-primary), rgba(57, 180, 61, 0));
+  box-shadow: 0 0 28px rgba(57, 180, 61, 0.5);
+}
+
+.hero-actions,
+.hero-proof {
+  animation: hero-reveal 780ms ease-out 120ms both;
+}
+
+@keyframes hero-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-copy,
+  .hero-actions,
+  .hero-proof {
+    animation: none;
+  }
+}
+
+/* Sehr dezente Boden-Textur als Hintergrund-Akzent. Bewusst fast unsichtbar. */
+.subtle-floor {
+  position: relative;
+}
+
+.subtle-floor::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(57, 180, 61, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(57, 180, 61, 0.025) 1px, transparent 1px);
+  background-size: 72px 72px, 72px 72px;
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 50%, rgba(0, 0, 0, 0.65) 0%, transparent 100%);
+  -webkit-mask-image: radial-gradient(
+    ellipse 80% 70% at 50% 50%,
+    rgba(0, 0, 0, 0.65) 0%,
+    transparent 100%
+  );
+  opacity: 0.5;
+  z-index: 0;
+}
+
+.subtle-floor > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Container helper – nutzt mehr Breite (links/rechts) für ein luftiges Wide-Layout. */
+.site-container {
+  max-width: 1760px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .site-container {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .site-container {
+    padding-left: 2.5rem;
+    padding-right: 2.5rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  .site-container {
+    padding-left: 3rem;
+    padding-right: 3rem;
+  }
+}
+
+@media (min-width: 1600px) {
+  .site-container {
+    padding-left: 3.5rem;
+    padding-right: 3.5rem;
+  }
+}
